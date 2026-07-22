@@ -69,8 +69,9 @@ export default function Gallery() {
   return (
     <div className="bg-ivory-soft">
       <SEO
-        title="Gallery"
-        description="Photos from Alpy Shikara's private backwater cruises — sunrise and sunset rides, village life, birds, and happy guests on the Alappuzha backwaters."
+        title="Gallery | Alpy Shikara Backwater Cruises in Alappuzha, Kerala"
+        description="Explore the beauty of Kerala's backwaters through the Alpy Shikara gallery. Browse stunning photos of private shikara rides, sunrise and sunset cruises, village tours, scenic canals, Punnamada Lake, lush landscapes, and unforgettable moments in Alappuzha."
+        keywords="Alpy Shikara Gallery, Alappuzha Backwaters Photos, Shikara Ride Images, Alleppey Boat Tour Gallery, Kerala Tourism Photos, Punnamada Lake, Sunrise Cruise, Sunset Cruise, Village Tour Kerala, Backwater Cruise Gallery"
         path="/gallery"
       />
 
@@ -81,12 +82,12 @@ export default function Gallery() {
           alt="Shikara boat gliding through the Alappuzha backwaters"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/50 via-transparent to-transparent" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto section-pad pb-20 pt-40">
           <Reveal>
-            <p className="eyebrow mb-4">Gallery</p>
+            <p className="eyebrow mb-4 text-teal-light">Gallery</p>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="font-display text-5xl sm:text-6xl text-ivory-soft leading-[1.05] max-w-2xl">
@@ -94,7 +95,7 @@ export default function Gallery() {
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-5 max-w-lg text-[16px] text-ivory-soft/75 leading-relaxed">
+            <p className="mt-5 max-w-lg text-[16px] text-ivory-soft/80 leading-relaxed">
               Every picture tells a story. Discover the beauty, serenity and
               memories created on the calm backwaters of Alappuzha.
             </p>
@@ -105,7 +106,7 @@ export default function Gallery() {
       {/* ----------------------------------------------------------- FILTERS */}
       <section className="section-pad pt-14">
         <div className="max-w-7xl mx-auto">
-          <Reveal className="flex flex-wrap justify-center gap-3 mb-12">
+          <Reveal className="flex flex-wrap justify-center gap-3 mb-4">
             {galleryCategories.map((cat) => {
               const Icon = CATEGORY_ICONS[cat] ?? LayoutGrid;
               const active = category === cat;
@@ -114,17 +115,23 @@ export default function Gallery() {
                   key={cat}
                   onClick={() => setCategory(cat)}
                   className={[
-                    "inline-flex items-center gap-2 text-[13.5px] font-medium px-4 py-2.5 rounded-full border transition-colors",
+                    "inline-flex items-center gap-2 text-[13.5px] font-medium px-4 py-2.5 rounded-full border transition-all duration-300",
                     active
-                      ? "bg-moss-deep text-ivory-soft border-moss-deep"
-                      : "bg-white text-ink/60 border-ink/10 hover:border-brass/50 hover:text-ink",
+                      ? "bg-moss-deep text-ivory-soft border-moss-deep shadow-soft"
+                      : "bg-white text-ink/60 border-ink/10 hover:border-teal/40 hover:text-ink",
                   ].join(" ")}
                 >
-                  <Icon size={15} className={active ? "text-brass-light" : "text-brass"} />
+                  <Icon size={15} className={active ? "text-teal-light" : "text-teal"} />
                   {cat}
                 </button>
               );
             })}
+          </Reveal>
+
+          <Reveal delay={60}>
+            <p className="text-center text-[12.5px] font-mono uppercase tracking-widest2 text-ink/35 mb-12">
+              {filtered.length} {filtered.length === 1 ? "photo" : "photos"}
+            </p>
           </Reveal>
 
           {/* Masonry grid */}
@@ -133,7 +140,7 @@ export default function Gallery() {
               <Reveal key={img.id} delay={(i % 8) * 60} className="mb-4 break-inside-avoid">
                 <button
                   onClick={() => openLightbox(img.id)}
-                  className="block w-full rounded-xl2 overflow-hidden shadow-soft group"
+                  className="block w-full rounded-xl2 overflow-hidden shadow-soft hover:shadow-soft-lg group"
                 >
                   <img
                     src={img.src}
@@ -148,7 +155,29 @@ export default function Gallery() {
         </div>
       </section>
 
-    
+      {/* --------------------------------------------------------- SOCIAL CTA */}
+      <section className="section-pad py-24">
+        <Reveal className="max-w-3xl mx-auto text-center bg-lagoon rounded-xl2 p-10 sm:p-14 border border-ink/6">
+          <span className="inline-flex w-12 h-12 rounded-full bg-rosewood/12 items-center justify-center mb-5">
+            <Instagram size={20} className="text-rosewood" />
+          </span>
+          <p className="eyebrow mb-3">More on Instagram</p>
+          <h2 className="font-display text-2xl sm:text-3xl text-ink leading-tight">
+            Tag us in your backwater moments
+          </h2>
+          <p className="mt-3 text-[15px] text-ink/60 max-w-md mx-auto leading-relaxed">
+            Follow along for fresh sunrise and sunset shots, and we might
+            feature your photos here too.
+          </p>
+          <a
+            href="#"
+            className="btn-primary-base px-6 py-3 text-sm mt-7"
+          >
+            <Instagram size={15} />
+            Follow @alpyshikara
+          </a>
+        </Reveal>
+      </section>
 
       {/* -------------------------------------------------------------- LIGHTBOX */}
       {current && (

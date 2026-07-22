@@ -8,12 +8,11 @@ import {
   Navigation,
   ShieldCheck,
   ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 
 import SEO from "../components/SEO";
 import Reveal from "../components/Reveal";
-// import StatCard from "../components/StatCard";
-// import WaveDivider from "../components/WaveDivider";
 import {
   business,
   stats,
@@ -26,18 +25,30 @@ import { useCountUp } from "../lib/useCountUp";
 
 const SAFETY_ICONS = [LifeBuoy, ShieldCheck, Sparkles, HeartPulse, Award, Navigation];
 
+/* Faint repeating ripple — same signature motif used on the home page,
+   marking the transition into a light alternate-background section. */
+function RippleDivider({ colorClass = "text-teal-dark", flip = false }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`ripple-divider ${colorClass} ${flip ? "-scale-y-100" : ""}`}
+    />
+  );
+}
+
 function StatCard({ stat, delay = 0 }) {
   const [value, ref] = useCountUp(stat.value, { decimals: stat.decimals ?? 0 });
   return (
     <Reveal delay={delay} className="text-center">
-      <div ref={ref} className="font-display text-3xl sm:text-4xl text-ivory-soft">
+      <div ref={ref} className="font-display text-3xl sm:text-4xl text-ink">
         {value}
-        <span className="text-brass">{stat.suffix}</span>
+        <span className="text-teal-dark">{stat.suffix}</span>
       </div>
-      <p className="mt-1.5 text-[13px] text-ivory-soft/60 tracking-wide">{stat.label}</p>
+      <p className="mt-1.5 text-[13px] text-ink/55 tracking-wide">{stat.label}</p>
     </Reveal>
   );
 }
+
 const waLink = (message) =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 
@@ -45,8 +56,9 @@ export default function About() {
   return (
     <div className="bg-ivory-soft">
       <SEO
-        title="About Us"
-        description="Alpy Shikara began with a simple passion — sharing the magic of the Alappuzha backwaters, one private shikara ride at a time."
+        title="About Alpy Shikara | Private Shikara Rides in Alappuzha, Kerala"
+        description="Learn about Alpy Shikara, your trusted partner for private shikara rides in Alappuzha. Discover our passion for Kerala's backwaters, experienced boat operators, safe and comfortable cruises, and unforgettable experiences across Punnamada Lake, scenic canals, and village waterways."
+        keywords="About Alpy Shikara, Alappuzha Shikara, Alleppey Boat Tours, Kerala Backwaters, Private Shikara Ride, Punnamada Lake, Village Cruise, Sunset Cruise, Sunrise Cruise, Kerala Tourism, Shikara Boat Service"
         path="/about"
       />
       {/* ---------------------------------------------------------------- HERO */}
@@ -56,8 +68,8 @@ export default function About() {
           alt="Traditional shikara boat on the Alappuzha backwaters"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/50 via-transparent to-transparent" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto section-pad pb-20 pt-40">
           <Reveal>
@@ -70,11 +82,11 @@ export default function About() {
           </Reveal>
           <Reveal delay={80}>
             <h1 className="font-display text-5xl sm:text-6xl text-ivory-soft leading-[1.05]">
-              About <span className="italic text-brass">Alpy Shikara</span>
+              About <span className="italic text-rosewood-light">Alpy Shikara</span>
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-5 max-w-lg text-[16px] sm:text-lg text-ivory-soft/75 leading-relaxed">
+            <p className="mt-5 max-w-lg text-[16px] sm:text-lg text-ivory-soft/80 leading-relaxed">
               Sharing the magic of the Alappuzha backwaters, one ride at a time.
             </p>
           </Reveal>
@@ -86,7 +98,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <Reveal>
-              <p className="eyebrow mb-4 text-moss-deep">Our Story</p>
+              <p className="eyebrow mb-4">Our Story</p>
             </Reveal>
             <Reveal delay={80}>
               <h2 className="font-display text-4xl sm:text-5xl text-ink leading-tight">
@@ -110,7 +122,7 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal delay={280}>
-              <p className="mt-6 font-display italic text-lg text-brass-dark leading-snug">
+              <p className="mt-7 pl-5 border-l-2 border-rosewood/40 font-display italic text-lg text-rosewood leading-snug">
                 "We don't just offer rides, we create memories that stay with
                 you forever."
               </p>
@@ -141,9 +153,9 @@ export default function About() {
       </section>
 
       {/* ----------------------------------------------------------- STATS BAR */}
-      <section className="relative bg-ink text-ivory-soft">
-        {/* <WaveDivider colorClass="text-ivory-soft" /> */}
-        <div className="section-pad pb-16 -mt-2">
+      <section className="relative bg-lagoon">
+        <RippleDivider colorClass="text-ivory-soft" />
+        <div className="section-pad pb-20 pt-4">
           <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
               <StatCard key={stat.label} stat={stat} delay={i * 90} />
@@ -157,7 +169,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <Reveal>
-              <p className="eyebrow mb-4 text-moss-deep">Meet Your Captain</p>
+              <p className="eyebrow mb-4">Meet Your Captain</p>
             </Reveal>
             <Reveal delay={80}>
               <h2 className="font-display text-4xl sm:text-5xl text-ink leading-tight">
@@ -175,8 +187,8 @@ export default function About() {
               <ul className="mt-7 space-y-3">
                 {captain.points.map((point) => (
                   <li key={point} className="flex items-center gap-2.5 text-[15px] text-ink/70">
-                    <span className="w-5 h-5 rounded-full bg-moss-deep flex items-center justify-center shrink-0">
-                      <Check size={12} className="text-ivory-soft" />
+                    <span className="w-5 h-5 rounded-full bg-teal/15 flex items-center justify-center shrink-0">
+                      <Check size={12} className="text-teal-dark" />
                     </span>
                     {point}
                   </li>
@@ -192,8 +204,8 @@ export default function About() {
               loading="lazy"
               className="col-span-3 w-full h-full object-cover rounded-xl2 shadow-soft aspect-[4/5] sm:aspect-auto"
             />
-            <div className="col-span-2 bg-ivory-deep rounded-xl2 p-6 flex flex-col justify-center">
-              <span className="font-display text-4xl text-brass/40 leading-none">"</span>
+            <div className="col-span-2 bg-ivory-deep rounded-xl2 p-6 flex flex-col justify-center border border-ink/6">
+              <span className="font-display text-4xl text-teal/25 leading-none">"</span>
               <p className="text-[15px] leading-relaxed text-ink/70 -mt-2">
                 {captain.quote}
               </p>
@@ -205,10 +217,10 @@ export default function About() {
 
       {/* ---------------------------------------------------------- SAFETY */}
       <section className="section-pad pb-28">
-        <div className="max-w-7xl mx-auto bg-ivory-deep rounded-xl2 p-8 sm:p-12 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-7xl mx-auto bg-ivory-deep rounded-xl2 p-8 sm:p-12 grid lg:grid-cols-2 gap-12 items-center border border-ink/6 shadow-soft">
           <div>
             <Reveal>
-              <p className="eyebrow mb-4 text-moss-deep">Safety & Comfort First</p>
+              <p className="eyebrow mb-4">Safety & Comfort First</p>
             </Reveal>
             <Reveal delay={80}>
               <h2 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
@@ -227,8 +239,8 @@ export default function About() {
                 const Icon = SAFETY_ICONS[i % SAFETY_ICONS.length];
                 return (
                   <Reveal key={feature.title} delay={180 + i * 60}>
-                    <div className="w-11 h-11 rounded-full bg-brass/15 flex items-center justify-center mb-3">
-                      <Icon size={18} className="text-brass" />
+                    <div className="w-11 h-11 rounded-full bg-teal/12 flex items-center justify-center mb-3">
+                      <Icon size={18} className="text-teal-dark" />
                     </div>
                     <p className="text-[13.5px] font-semibold text-ink leading-tight">
                       {feature.title}
@@ -255,7 +267,7 @@ export default function About() {
       <section className="section-pad pb-28">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_auto_1fr_1fr] gap-8 items-center">
           <Reveal className="lg:col-span-4 mb-2">
-            <p className="eyebrow mb-4 text-moss-deep">Why Choose Shikara Over Houseboat?</p>
+            <p className="eyebrow mb-4">Why Choose Shikara Over Houseboat?</p>
             <h2 className="font-display text-3xl sm:text-4xl text-ink leading-tight max-w-lg">
               A more personal backwater experience.
             </h2>
@@ -274,7 +286,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={80} className="hidden lg:flex justify-center">
-            <span className="w-12 h-12 rounded-full bg-ink text-brass font-display text-sm flex items-center justify-center shrink-0">
+            <span className="w-12 h-12 rounded-full bg-ink text-rosewood-light font-display text-sm flex items-center justify-center shrink-0 shadow-soft">
               VS
             </span>
           </Reveal>
@@ -289,6 +301,31 @@ export default function About() {
                 </li>
               ))}
             </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- CLOSING CTA */}
+      <section className="relative bg-sand">
+        <RippleDivider colorClass="text-ivory-soft" />
+        <div className="section-pad py-24 pt-8">
+          <Reveal className="max-w-3xl mx-auto text-center">
+            <p className="eyebrow mb-4">Come see it for yourself</p>
+            <h2 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
+              Ready to meet your captain?
+            </h2>
+            <p className="mt-4 text-[15px] text-ink/65 max-w-md mx-auto leading-relaxed">
+              A private shikara, your own pace, and a captain who knows every
+              canal by heart — book your ride and see Alappuzha the way it
+              was meant to be seen.
+            </p>
+            <a
+              href={waLink("Hi! I'd like to book a shikara ride.")}
+              className="btn-primary-base px-7 py-3.5 mt-8"
+            >
+              Book Your Ride
+              <ArrowRight size={16} />
+            </a>
           </Reveal>
         </div>
       </section>

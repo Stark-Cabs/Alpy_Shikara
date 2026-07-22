@@ -4,16 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Backwater dusk palette — replaces the flat dark-green from the mockup
-        "ivory-soft": "#FAF7EF", // page background
-        "ivory-deep": "#F3EEE0", // recessed panels / card wells on light bg
-        ink: "#0C1815",         // near-black backwater green — dark sections
-        "ink-soft": "#16241F",  // cards sitting on the dark sections
-        moss: "#5C7A68",        // secondary green — icons, muted copy on light bg
-        "moss-deep": "#2F4A3A", // deeper green accent, used sparingly (badges)
-        brass: "#C4972B",       // primary gold accent
-        "brass-light": "#E3B65B",
-        "brass-dark": "#8F6C1C",
+        // Backwater palette, pulled from the logo — green foliage, teal
+        // water ripples, red lettering, black boat. No gold/brass.
+        "ivory-soft": "#FBF7EC",  // primary page background
+        "ivory-deep": "#F3ECDA", // recessed panels / wells on the page bg
+        sand: "#F1E6D0",         // warm alternate section background
+        lagoon: "#E7F0E8",       // soft backwater-green alternate section background
+
+        ink: "#153B32",          // deep foliage green — headings & body text (NOT a bg)
+        "ink-soft": "#1F5245",   // lighter, secondary text/borders/hovers
+
+        teal: "#1C6E82",         // from the logo's water ripples — icons, eyebrows, links, stars
+        "teal-light": "#4FA2B5",
+        "teal-dark": "#124C5A",
+
+        rosewood: "#B3372B",     // from the logo's red lettering — buttons/CTAs & wordmark only
+        "rosewood-light": "#D1584A",
+        "rosewood-dark": "#8A2A20",
+
+        moss: "#5C8A73",         // muted sage — tertiary icon accent
+        "moss-deep": "#2A4A3B",  // deep moss — small badges only, never full sections
       },
       fontFamily: {
         display: ["'Fraunces'", "ui-serif", "Georgia", "serif"],
@@ -24,8 +34,8 @@ export default {
         widest2: "0.28em",
       },
       boxShadow: {
-        soft: "0 20px 60px -20px rgba(12, 24, 21, 0.25)",
-        "soft-lg": "0 30px 80px -20px rgba(12, 24, 21, 0.35)",
+        soft: "0 20px 60px -20px rgba(21, 59, 50, 0.15)",
+        "soft-lg": "0 30px 80px -20px rgba(21, 59, 50, 0.22)",
       },
       borderRadius: {
         xl2: "1.25rem",

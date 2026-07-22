@@ -317,7 +317,7 @@ export const galleryImages = [
   { id: 10, cat: 'Village Life', alt: 'Aerial view of houseboats along a palm-fringed canal', src: unsplash(IMG.boatPalms, 900, 620) },
   { id: 11, cat: 'Happy Guests', alt: 'Group of friends wearing life jackets on a shikara ride', src: unsplash(IMG.houseboat, 900, 650) },
   { id: 12, cat: 'Sunrise', alt: 'Two shikaras crossing paths at golden hour', src: unsplash(IMG.palmSunset, 900, 700) },
-  { id: 13, cat: 'Sunrise', alt: 'Misty backwaters at sunrise near Alappuzha', src: unsplash(IMG.boatForest, 900, 1100) },
+  // { id: 13, cat: 'Sunrise', alt: 'Misty backwaters at sunrise near Alappuzha', src: unsplash(IMG.boatForest, 900, 1100) },
 ];
 
 export const routeWaypoints = [

@@ -5,8 +5,8 @@
 @tailwind utilities;
 
 ::selection {
-  background: #C4972B;
-  color: #0C1815;
+  background: #1C6E82;
+  color: #FBF7EC;
 }
 
 html {
@@ -23,37 +23,19 @@ h2,
 h3,
 h4,
 .font-display {
-  /* @apply font-display; */
-  letter-spacing: -0.01em;
-}
-
-/* film-grain overlay for the whole app, sits above dark sections only */
-.grain-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  mix-blend-mode: overlay;
-  opacity: 0.5;
+  font-family: 'Fraunces', ui-serif, Georgia, serif;
+  letter-spacing: -0.012em;
 }
 
 .eyebrow {
-  @apply font-mono text-[0.68rem] uppercase tracking-widest2 text-brass;
+  @apply font-mono text-[0.68rem] uppercase tracking-widest2 text-teal-dark;
 }
 
 .section-pad {
   @apply px-6 sm:px-10 lg:px-20;
 }
 
-/* curved organic divider between sections */
-.curve-divider {
-  display: block;
-  width: 100%;
-  height: 90px;
-  margin-bottom: -1px;
-}
-
-/* subtle underline-on-hover for nav links */
+/* nav underline-on-hover */
 .nav-link {
   position: relative;
 }
@@ -65,7 +47,7 @@ h4,
   bottom: -4px;
   width: 0%;
   height: 1px;
-  background: #C4972B;
+  background: #1C6E82;
   transition: width 0.35s ease;
 }
 
@@ -80,36 +62,37 @@ h4,
 }
 
 ::-webkit-scrollbar-track {
-  background: #F3EFE2;
+  background: #F3ECDA;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C4972B;
+  background: #1C6E82;
   border-radius: 8px;
 }
 
 :focus-visible {
-  outline: 2px solid #C4972B;
+  outline: 2px solid #1C6E82;
   outline-offset: 3px;
   border-radius: 2px;
 }
 
+/* Light frosted glass — used on the stat bar and header sitting over
+   the hero photo. Warm ivory tint, never a dark scrim. */
 .glass {
-  background: rgba(12, 24, 21, 0.55);
+  background: rgba(251, 247, 236, 0.82);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(21, 59, 50, 0.08);
 }
 
 .glass-light {
-  background: rgba(250, 248, 241, 0.7);
+  background: rgba(251, 247, 236, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
 /* ----------------------------------------------------------------
    Scroll-reveal utilities (used by <Reveal /> and useCountUp)
-   GPU-only properties (opacity + transform) so this stays cheap
-   even on low-power devices — no layout thrashing.
 ------------------------------------------------------------------ */
 .reveal {
   opacity: 0;
@@ -122,6 +105,101 @@ h4,
 .reveal-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ----------------------------------------------------------------
+   Ripple divider — faint repeating arc used between a few section
+   transitions instead of a hard edge.
+------------------------------------------------------------------ */
+.ripple-divider {
+  height: 56px;
+  width: 100%;
+  background-image: radial-gradient(circle at 50% 0%, transparent 23px, currentColor 24px, currentColor 25px, transparent 26px);
+  background-size: 84px 56px;
+  background-repeat: repeat-x;
+  background-position: center top;
+  opacity: 0.16;
+}
+
+/* ----------------------------------------------------------------
+   Button system — one shared visual language for every CTA on the
+   site. Pair with Tailwind padding/text-size utilities in the markup
+   (these base classes deliberately don't set padding, so the same
+   button can be full-size in the hero and compact in the header).
+------------------------------------------------------------------ */
+
+/* Primary — the logo's red, as a layered gradient with a glossy inset
+   highlight and its own tinted shadow. Reserved for booking CTAs. */
+.btn-primary-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #FBF7EC;
+  background: linear-gradient(135deg, #D1584A 0%, #B3372B 55%, #8A2A20 100%);
+  box-shadow:
+    0 14px 30px -12px rgba(138, 42, 32, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.btn-primary-base:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #DD6B5D 0%, #C13F2F 55%, #96311F 100%);
+  box-shadow:
+    0 20px 40px -14px rgba(138, 42, 32, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary-base:active {
+  transform: translateY(0);
+}
+
+/* Outline, light — for use over the hero photo */
+.btn-outline-light-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #FBF7EC;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.35s ease;
+}
+
+.btn-outline-light-base:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+/* Outline, dark — for use on the ivory / sand / lagoon page background */
+.btn-outline-dark-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #153B32;
+  border: 1.5px solid rgba(21, 59, 50, 0.22);
+  background: transparent;
+  transition: all 0.35s ease;
+}
+
+.btn-outline-dark-base:hover {
+  background: #153B32;
+  color: #FBF7EC;
+  border-color: #153B32;
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {

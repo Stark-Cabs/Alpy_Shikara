@@ -10,6 +10,7 @@ import {
   Users,
   CalendarDays,
   CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
 import SEO from "../components/SEO";
@@ -74,8 +75,9 @@ export default function Contact() {
   return (
     <div className="bg-ivory-soft">
       <SEO
-        title="Contact Us"
-        description="Get in touch with Alpy Shikara to book a private shikara ride on the Alappuzha backwaters — by phone, WhatsApp, email, or our contact form."
+        title="Contact Alpy Shikara | Book Your Private Shikara Ride in Alappuzha"
+        description="Contact Alpy Shikara to book your private shikara ride in Alappuzha, Kerala. Reach us by phone, WhatsApp, email, or our online contact form to reserve sunrise cruises, sunset cruises, village tours, canal rides, and customized backwater experiences."
+        keywords="Contact Alpy Shikara, Shikara Booking Alappuzha, Private Shikara Ride Kerala, Alleppey Boat Booking, WhatsApp Shikara Booking, Alappuzha Backwater Tour, Kerala Tourism, Sunrise Cruise, Sunset Cruise, Village Tour, Punnamada Lake"
         path="/contact"
       />
 
@@ -86,12 +88,12 @@ export default function Contact() {
           alt="Sunset over the Alappuzha backwaters"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/15" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/40 to-ink/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-ink/10 to-transparent" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto section-pad pb-20 pt-36">
           <Reveal>
-            <p className="eyebrow mb-4">Contact</p>
+            <p className="eyebrow mb-4 text-teal-light">Contact</p>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="font-display text-5xl sm:text-6xl text-ivory-soft leading-[1.05] max-w-2xl">
@@ -99,7 +101,7 @@ export default function Contact() {
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-5 max-w-lg text-[16px] text-ivory-soft/75 leading-relaxed">
+            <p className="mt-5 max-w-lg text-[16px] text-ivory-soft/80 leading-relaxed">
               Questions, custom rides, or ready to book — reach us however
               suits you best. We usually reply within the hour.
             </p>
@@ -113,7 +115,7 @@ export default function Contact() {
           {/* Form */}
           <Reveal>
             <div className="bg-white rounded-xl2 shadow-soft p-7 sm:p-10">
-              <p className="eyebrow mb-3 text-moss-deep">Send an enquiry</p>
+              <p className="eyebrow mb-3">Send an enquiry</p>
               <h2 className="font-display text-3xl text-ink mb-2">Tell us about your trip</h2>
               <p className="text-[14.5px] text-ink/55 mb-8">
                 Fill this in and it'll open as a ready-to-send WhatsApp message
@@ -134,7 +136,7 @@ export default function Contact() {
                         value={form.name}
                         onChange={update("name")}
                         placeholder="Your name"
-                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                       />
                     </div>
                   </div>
@@ -151,7 +153,7 @@ export default function Contact() {
                         value={form.phone}
                         onChange={update("phone")}
                         placeholder="+91 00000 00000"
-                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                       />
                     </div>
                   </div>
@@ -166,7 +168,7 @@ export default function Contact() {
                       id="package"
                       value={form.package}
                       onChange={update("package")}
-                      className="w-full px-3.5 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors"
+                      className="w-full px-3.5 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                     >
                       <option value="">Not sure yet</option>
                       {packages.map((pkg) => (
@@ -188,7 +190,7 @@ export default function Contact() {
                         type="date"
                         value={form.date}
                         onChange={update("date")}
-                        className="w-full pl-10 pr-3 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors"
+                        className="w-full pl-10 pr-3 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                       />
                     </div>
                   </div>
@@ -206,7 +208,7 @@ export default function Contact() {
                         value={form.guests}
                         onChange={update("guests")}
                         placeholder="2"
-                        className="w-full pl-10 pr-3 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors"
+                        className="w-full pl-10 pr-3 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                       />
                     </div>
                   </div>
@@ -222,12 +224,15 @@ export default function Contact() {
                     value={form.message}
                     onChange={update("message")}
                     placeholder="Tell us a little about what you're after — sunrise, sunset, a celebration..."
-                    className="w-full px-4 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-ink/15 bg-ivory-soft text-[14.5px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors resize-none"
                   />
                 </div>
 
                 {error && (
-                  <p className="text-[13.5px] text-red-600 -mt-1">{error}</p>
+                  <p className="flex items-center gap-2 text-[13.5px] text-rosewood-dark bg-rosewood/8 border border-rosewood/25 rounded-lg px-4 py-3 -mt-1">
+                    <AlertCircle size={16} className="shrink-0" />
+                    {error}
+                  </p>
                 )}
 
                 {sent && (
@@ -239,7 +244,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-brass hover:bg-brass-light text-ink font-semibold px-7 py-3.5 rounded-full transition-colors shadow-soft"
+                  className="btn-primary-base px-7 py-3.5"
                 >
                   Send via WhatsApp <Send size={16} />
                 </button>
@@ -258,11 +263,11 @@ export default function Contact() {
                     {...(card.href ? { href: card.href } : {})}
                     className={[
                       "flex items-start gap-4 bg-white rounded-xl2 border border-ink/5 shadow-soft p-5",
-                      card.href ? "hover:border-brass/40 transition-colors" : "",
+                      card.href ? "hover:border-teal/40 hover:shadow-soft-lg transition-all duration-300" : "",
                     ].join(" ")}
                   >
-                    <span className="w-11 h-11 rounded-full bg-brass/15 flex items-center justify-center shrink-0">
-                      <Icon size={18} className="text-brass-dark" />
+                    <span className="w-11 h-11 rounded-full bg-teal/12 flex items-center justify-center shrink-0">
+                      <Icon size={18} className="text-teal-dark" />
                     </span>
                     <div>
                       <p className="text-[12px] uppercase tracking-wide text-ink/45 font-medium">
