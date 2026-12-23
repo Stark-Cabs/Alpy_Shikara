@@ -65,11 +65,11 @@ export const comparison = {
 
 export const business = {
   name: 'Alpy Shikara',
-  phone: '+91 70123 45678',
-  phoneRaw: '917012345678',
-  whatsapp: '917012345678',
-  altPhone: '+91 94467 89012',
-  email: 'alpyshikara@gmail.com',
+  phone: '+91 83300 11901',
+  phoneRaw: '918330011901',
+  whatsapp: '918330011901',
+  altPhone: '+91 7399 200 800',
+  email: 'alpyshikara1@gmail.com',
   address: 'Punnamada Lake, Alappuzha, Kerala, India',
   hours: 'Every day, 6:00 AM – 8:00 PM',
   instagram: '@alpyshikara',
